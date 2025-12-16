@@ -1,0 +1,51 @@
+#include<stdio.h>
+#include<string.h>
+float total=0;
+int item_number;
+typedef struct {
+   int num;
+   char item[20];
+   float price;
+  } MENU;
+  
+
+int main() {
+int ask=1;
+int quantity;
+char name[25];
+MENU list[5]= {
+  {1,"paneer",55.65},
+  {2,"aloo_paratha",59.65},
+  {3,"paneer_tikka",155.65},
+  {4,"samosa",30},
+  {5,"masala_dosa",65}
+  };
+    printf("enter your name\n");
+    fgets(name,25,stdin);
+    printf("THE MENU\n");
+    printf("NUM ITEM NAME    PRICE\n");
+      for(int i=0;i<5;i++){
+          printf("%d.  ",list[i].num);
+          printf("%s  ",list[i].item);
+          printf("%f",list[i].price);
+          printf("\n");
+             }
+     while(ask==1){
+         printf("please give your order.\nITEM NUMBER:");
+         scanf("%d",&item_number);
+       if(item_number < 1 || item_number > 5) {
+           printf("Invalid item number! Try again.\n");
+          continue;
+          }
+         printf("enter quantity");
+         scanf("%d",&quantity);
+
+       total+=(list[(item_number)-1].price)*quantity;
+        printf("want to add more?\ntype 1 if yes, type 0 if done:");
+        scanf("%d",&ask);
+        }
+ printf("the total amount is %f\n",1.18*(total));
+ FILE *f=fopen("bills.txt","a");if(f==NULL){printf("error");}
+ fprintf(f,"\ncustomer name:%s  |  total amount:%f",name,1.18*(total));
+ fclose(f);
+ }
