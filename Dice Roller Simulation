@@ -1,0 +1,61 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<time.h>
+int main() {
+ char opt;
+ int output;
+   srand(time(NULL));
+   do {
+      output=(rand()%6)+1;
+      printf("the user's output is %d\n",output);
+      if (output == 1) {
+          printf("+-------+\n");
+          printf("|       |\n");
+          printf("|   *   |\n");
+          printf("|       |\n");
+          printf("+-------+\n");
+         }
+         if (output == 2) {
+          printf("+-------+\n");
+          printf("| *     |\n");
+          printf("|       |\n");
+          printf("|    *  |\n");
+          printf("+-------+\n");
+         }
+         if (output == 3) {
+          printf("+-------+\n");
+          printf("| *     |\n");
+          printf("|   *   |\n");
+          printf("|     * |\n");
+          printf("+-------+\n");
+         }
+         if (output == 4) {
+          printf("+-------+\n");
+          printf("| *   * |\n");
+          printf("|       |\n");
+          printf("| *   * |\n");
+          printf("+-------+\n");
+         }
+         if (output == 5) {
+          printf("+-------+\n");
+          printf("| *   * |\n");
+          printf("|   *   |\n");
+          printf("| *   * |\n");
+          printf("+-------+\n");
+         }
+         if (output == 6) {
+          printf("+-------+\n");
+          printf("| *   * |\n");
+          printf("| *   * |\n");
+          printf("| *   * |\n");
+          printf("+-------+\n");
+         }
+
+      printf("once more?\nif yes then say y or n  if no:");
+      scanf(" %c",&opt);
+      }
+   while(opt=='y');
+   printf("Thankyou\n");
+   return 0;
+  }
+      
